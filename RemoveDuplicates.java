@@ -1,0 +1,46 @@
+import java.util.*;
+
+public class RemoveDuplicates
+{
+    public static void main(String args[])
+    {
+        Scanner sc = new Scanner(System.in);
+
+        int arr[] = new int[5];
+
+        System.out.println("Enter 5 elements:");
+
+        for(int i = 0; i < 5; i++)
+        {
+            arr[i] = sc.nextInt();
+        }
+
+        int n = 5;
+
+        for(int i = 0; i < n; i++)
+        {
+            for(int j = i+1; j < n; j++)
+            {
+                if(arr[i] == arr[j])
+                {
+                    for(int k = j; k < n-1; k++)
+                    {
+                        arr[k] = arr[k+1];
+                    }
+
+                    n--;
+                    j--;
+                }
+            }
+        }
+
+        System.out.println("Array without duplicates:");
+
+        for(int i = 0; i < n; i++)
+        {
+            System.out.print(arr[i] + " ");
+        }
+
+        sc.close();
+    }
+}
